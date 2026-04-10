@@ -1,0 +1,1141 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+  /* ========== RESET & BASE ========== */
+  .lp *, .lp *::before, .lp *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .lp {
+    font-family: 'Cairo', sans-serif;
+    color: #2d2d2d;
+    background: #f8f9fa;
+    line-height: 1.7;
+    font-size: 1rem;
+    overflow-x: hidden;
+    direction: rtl;
+  }
+
+  .lp img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .lp a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .lp button {
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    border: none;
+    outline: none;
+  }
+
+  .lp .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .lp .section-title {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1a1a2e;
+  }
+
+  .lp .section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 40px;
+  }
+
+  .lp .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .lp .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========== STICKY HEADER ========== */
+  .lp .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    z-index: 1000;
+    transition: box-shadow 0.3s ease;
+    padding: 12px 0;
+  }
+
+  .lp .header.scrolled {
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .lp .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .lp .header-logo {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #1a1a2e;
+    white-space: nowrap;
+  }
+
+  .lp .header-logo span {
+    color: #e63946;
+  }
+
+  .lp .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lp .header-phone {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2d2d2d;
+    white-space: nowrap;
+    direction: ltr;
+  }
+
+  .lp .header-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #25d366;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: background 0.3s;
+    white-space: nowrap;
+  }
+
+  .lp .header-whatsapp:hover {
+    background: #1da851;
+  }
+
+  /* ========== HERO ========== */
+  .lp .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 140px 20px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lp .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(230, 57, 70, 0.08) 0%, transparent 60%);
+    animation: lpHeroGlow 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes lpHeroGlow {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(5%, 5%); }
+  }
+
+  .lp .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .lp .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+
+  .lp .hero .subtitle {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 36px;
+    font-weight: 600;
+  }
+
+  .lp .btn-cta {
+    display: inline-block;
+    background: #e63946;
+    color: #ffffff;
+    padding: 18px 48px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    border-radius: 8px;
+    animation: lpPulse 2s infinite;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 25px rgba(230, 57, 70, 0.4);
+  }
+
+  .lp .btn-cta:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 35px rgba(230, 57, 70, 0.6);
+  }
+
+  @keyframes lpPulse {
+    0%, 100% { box-shadow: 0 4px 25px rgba(230, 57, 70, 0.4); }
+    50% { box-shadow: 0 4px 40px rgba(230, 57, 70, 0.7); }
+  }
+
+  .lp .trust-badges {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 36px;
+  }
+
+  .lp .trust-badge {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .lp .trust-badge .check {
+    color: #25d366;
+    font-size: 1.1rem;
+  }
+
+  /* ========== PHOTO GALLERY ========== */
+  .lp .gallery {
+    padding: 80px 0;
+    background: #ffffff;
+  }
+
+  .lp .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .lp .gallery-item {
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .lp .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    border-radius: 12px;
+  }
+
+  .lp .gallery-item:hover img {
+    transform: scale(1.03);
+  }
+
+  .lp .gallery-row-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .lp .gallery-featured {
+    min-height: 300px;
+  }
+
+  .lp .gallery-featured img {
+    min-height: 300px;
+  }
+
+  /* Lightbox */
+  .lp .lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .lp .lightbox.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  .lp .lightbox-img {
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 12px;
+    object-fit: contain;
+  }
+
+  .lp .lightbox-close {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    color: #fff;
+    font-size: 2.5rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    line-height: 1;
+    z-index: 2001;
+    transition: transform 0.2s;
+  }
+
+  .lp .lightbox-close:hover {
+    transform: scale(1.2);
+  }
+
+  .lp .lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+    font-size: 3rem;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: background 0.3s;
+    z-index: 2001;
+  }
+
+  .lp .lightbox-nav:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .lp .lightbox-prev { right: 16px; }
+  .lp .lightbox-next { left: 16px; }
+
+  /* ========== VIDEO ========== */
+  .lp .video-section {
+    padding: 80px 0;
+    background: #f8f9fa;
+  }
+
+  .lp .video-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #1a1a2e;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .lp .video-wrapper video,
+  .lp .video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  /* ========== BENEFITS ========== */
+  .lp .benefits {
+    padding: 80px 0;
+    background: #ffffff;
+  }
+
+  .lp .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .lp .benefit-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .lp .benefit-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  }
+
+  .lp .benefit-icon {
+    font-size: 2.8rem;
+    margin-bottom: 16px;
+  }
+
+  .lp .benefit-card h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+  }
+
+  .lp .benefit-card p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* ========== PRICING ========== */
+  .lp .pricing {
+    padding: 80px 0;
+    background: #f8f9fa;
+  }
+
+  .lp .pricing-card {
+    max-width: 560px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 48px 36px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    border: 2px solid rgba(230, 57, 70, 0.15);
+  }
+
+  .lp .pricing-old {
+    font-size: 1.3rem;
+    color: #999;
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+
+  .lp .pricing-current {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #e63946;
+    margin-bottom: 8px;
+    direction: ltr;
+  }
+
+  .lp .pricing-savings {
+    display: inline-block;
+    background: #fff3cd;
+    color: #856404;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .lp .pricing-urgency {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #e63946;
+    margin-bottom: 16px;
+  }
+
+  .lp .countdown {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+  }
+
+  .lp .countdown.urgent {
+    color: #e63946;
+  }
+
+  .lp .countdown-label {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 24px;
+  }
+
+  .lp .selector-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 10px;
+  }
+
+  .lp .size-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .lp .size-btn {
+    padding: 10px 20px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    background: #fff;
+    color: #2d2d2d;
+    transition: all 0.2s;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .lp .size-btn:hover {
+    border-color: #e63946;
+    color: #e63946;
+  }
+
+  .lp .size-btn.active {
+    background: #e63946;
+    color: #fff;
+    border-color: #e63946;
+  }
+
+  .lp .pricing-cta {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    background: #e63946;
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 800;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    animation: lpPulse 2s infinite;
+    transition: transform 0.2s;
+    text-align: center;
+  }
+
+  .lp .pricing-cta:hover {
+    transform: scale(1.02);
+  }
+
+  .lp .pricing-whatsapp {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: #25d366;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: background 0.3s;
+    text-align: center;
+  }
+
+  .lp .pricing-whatsapp:hover {
+    background: #1da851;
+  }
+
+  /* ========== FINAL CTA ========== */
+  .lp .final-cta {
+    padding: 64px 20px;
+    background: linear-gradient(135deg, #e63946 0%, #c62828 100%);
+    text-align: center;
+  }
+
+  .lp .final-cta h2 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+
+  .lp .final-cta .sub-text {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 28px;
+  }
+
+  .lp .btn-cta-white {
+    display: inline-block;
+    background: #ffffff;
+    color: #e63946;
+    padding: 16px 48px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .lp .btn-cta-white:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  /* ========== FOOTER ========== */
+  .lp .footer {
+    background: #1a1a2e;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 40px 20px 80px;
+    text-align: center;
+  }
+
+  .lp .footer-logo {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  .lp .footer-logo span {
+    color: #e63946;
+  }
+
+  .lp .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .lp .footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    transition: color 0.3s;
+  }
+
+  .lp .footer-links a:hover {
+    color: #fff;
+  }
+
+  .lp .footer-whatsapp {
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+    direction: ltr;
+  }
+
+  .lp .footer-payment {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+  }
+
+  .lp .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  /* ========== STICKY BOTTOM ORDER BAR ========== */
+  .lp .sticky-order-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+    z-index: 998;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .lp .sticky-order-bar.visible {
+    transform: translateY(0);
+  }
+
+  .lp .sticky-order-bar .sticky-price {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #e63946;
+    white-space: nowrap;
+  }
+
+  .lp .sticky-order-bar .sticky-btn {
+    display: inline-block;
+    background: #e63946;
+    color: #fff;
+    padding: 12px 32px;
+    font-size: 1rem;
+    font-weight: 800;
+    border-radius: 8px;
+    animation: lpPulse 2s infinite;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .lp .sticky-order-bar .sticky-btn-wa {
+    display: inline-block;
+    background: #25d366;
+    color: #fff;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  /* ========== FLOATING WHATSAPP ========== */
+  .lp .floating-whatsapp {
+    position: fixed;
+    bottom: 80px;
+    left: 24px;
+    width: 60px;
+    height: 60px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    z-index: 999;
+    animation: lpFloatPulse 2s infinite;
+    transition: transform 0.2s;
+  }
+
+  .lp .floating-whatsapp:hover {
+    transform: scale(1.1);
+  }
+
+  @keyframes lpFloatPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
+    50% { box-shadow: 0 4px 35px rgba(37, 211, 102, 0.7); }
+  }
+
+  /* ========== RESPONSIVE — TABLET ========== */
+  @media (max-width: 768px) {
+    .lp .hero {
+      padding: 120px 16px 60px;
+    }
+
+    .lp .hero h1 {
+      font-size: 2rem;
+    }
+
+    .lp .section-title {
+      font-size: 1.6rem;
+    }
+
+    .lp .benefits-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lp .header-phone {
+      display: none;
+    }
+  }
+
+  /* ========== RESPONSIVE — MOBILE ========== */
+  @media (max-width: 480px) {
+    .lp .header {
+      padding: 8px 0;
+    }
+
+    .lp .header-logo {
+      font-size: 1.1rem;
+    }
+
+    .lp .header-whatsapp {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+    }
+
+    .lp .hero {
+      padding: 100px 16px 48px;
+    }
+
+    .lp .hero h1 {
+      font-size: 1.7rem;
+    }
+
+    .lp .hero .subtitle {
+      font-size: 1rem;
+    }
+
+    .lp .btn-cta {
+      padding: 14px 32px;
+      font-size: 1.05rem;
+      width: 100%;
+    }
+
+    .lp .trust-badges {
+      gap: 12px;
+    }
+
+    .lp .trust-badge {
+      font-size: 0.82rem;
+    }
+
+    .lp .gallery,
+    .lp .video-section,
+    .lp .benefits,
+    .lp .pricing,
+    .lp .final-cta {
+      padding: 40px 0;
+    }
+
+    .lp .benefits-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .lp .pricing-card {
+      padding: 32px 20px;
+      margin: 0 12px;
+    }
+
+    .lp .pricing-current {
+      font-size: 2.4rem;
+    }
+
+    .lp .countdown {
+      font-size: 1.3rem;
+    }
+
+    .lp .size-btn {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    .lp .final-cta h2 {
+      font-size: 1.6rem;
+    }
+
+    .lp .btn-cta-white {
+      width: 100%;
+      padding: 14px 24px;
+    }
+
+    .lp .lightbox-nav {
+      font-size: 2rem;
+      padding: 6px 12px;
+    }
+
+    .lp .gallery-featured,
+    .lp .gallery-featured img {
+      min-height: 200px;
+    }
+
+    .lp .sticky-order-bar {
+      gap: 8px;
+      padding: 10px 12px;
+    }
+
+    .lp .sticky-order-bar .sticky-price {
+      display: none;
+    }
+
+    .lp .sticky-order-bar .sticky-btn,
+    .lp .sticky-order-bar .sticky-btn-wa {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+  }
+</style>
+
+<div class="lp">
+
+  <!-- STICKY HEADER -->
+  <header class="header" id="lpHeader">
+    <div class="container header-inner">
+      <div class="header-logo">زرابي <span>الحمدي</span></div>
+      <div class="header-actions">
+        <a href="tel:+212675469098" class="header-phone">📞 +212 675-469098</a>
+        <a href="https://wa.me/212675469098?text=مرحبا،%20أريد%20طلب%20لحاف%20أطفال" class="header-whatsapp" target="_blank" rel="noopener">💬 اطلب عبر واتساب</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content fade-in">
+      <h1>لحاف أطفال بشخصيات كرتونية محبوبة</h1>
+      <p class="subtitle">هالو كيتي، ميكي ماوس، ويني ذا بوه — نعومة وألوان زاهية لأطفالك</p>
+      <a href="#lpPricing" class="btn-cta">🛒 اطلب الآن</a>
+      <div class="trust-badges">
+        <span class="trust-badge"><span class="check">✅</span> توصيل مجاني</span>
+        <span class="trust-badge"><span class="check">✅</span> الدفع عند الاستلام</span>
+        <span class="trust-badge"><span class="check">✅</span> عدة موديلات متوفرة</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO GALLERY -->
+  <section class="gallery" id="lpGallery">
+    <div class="container">
+      <h2 class="section-title fade-in">اكتشف لحافات الأطفال لدينا</h2>
+      <p class="section-subtitle fade-in">موديلات متنوعة بشخصيات كرتونية يعشقها أطفالك</p>
+      <div class="gallery-grid">
+        <div class="gallery-item gallery-featured fade-in" data-index="0">
+          <img src="PHOTO_COLLAGE_MODELES.jpg" alt="لحافات أطفال هالو كيتي ميكي ماوس ويني - جميع الموديلات" loading="lazy">
+        </div>
+        <div class="gallery-row-2 fade-in">
+          <div class="gallery-item" data-index="1">
+            <img src="PHOTO_SHOWROOM.jpg" alt="لحافات أطفال معروضة في المتجر - ميكي أزرق وهالو كيتي وردي" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lpLightbox">
+    <button class="lightbox-close" id="lpLightboxClose" aria-label="إغلاق">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lpLightboxPrev" aria-label="السابق">&#8250;</button>
+    <button class="lightbox-nav lightbox-next" id="lpLightboxNext" aria-label="التالي">&#8249;</button>
+    <img class="lightbox-img" id="lpLightboxImg" src="" alt="صورة لحاف أطفال">
+  </div>
+
+  <!-- VIDEO -->
+  <section class="video-section">
+    <div class="container">
+      <h2 class="section-title fade-in">شاهد الفرق بنفسك</h2>
+      <p class="section-subtitle fade-in">فيديو يوضح جودة ونعومة لحافاتنا</p>
+      <div class="video-wrapper fade-in">
+        <video controls poster="VIDEO_THUMBNAIL.jpg" preload="metadata">
+          <source src="PRODUCT_VIDEO.mp4" type="video/mp4">
+          متصفحك لا يدعم الفيديو.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="benefits">
+    <div class="container">
+      <h2 class="section-title fade-in">لماذا تختار لحافاتنا؟</h2>
+      <p class="section-subtitle fade-in">جودة عالية وتصاميم يحبها الأطفال</p>
+      <div class="benefits-grid">
+        <div class="benefit-card fade-in">
+          <div class="benefit-icon">🧸</div>
+          <h3>شخصيات محبوبة</h3>
+          <p>هالو كيتي، ميكي ماوس، ويني ذا بوه — أطفالك سيعشقونها!</p>
+        </div>
+        <div class="benefit-card fade-in">
+          <div class="benefit-icon">☁️</div>
+          <h3>نعومة فائقة</h3>
+          <p>قماش ناعم جداً وحشوة سميكة لنوم مريح ودافئ</p>
+        </div>
+        <div class="benefit-card fade-in">
+          <div class="benefit-icon">🚚</div>
+          <h3>توصيل مجاني</h3>
+          <p>توصيل مجاني لجميع مدن المغرب بدون استثناء</p>
+        </div>
+        <div class="benefit-card fade-in">
+          <div class="benefit-icon">💰</div>
+          <h3>الدفع عند الاستلام</h3>
+          <p>ادفع فقط عند استلام اللحاف — بدون مخاطر</p>
+        </div>
+        <div class="benefit-card fade-in">
+          <div class="benefit-icon">🎨</div>
+          <h3>ألوان ثابتة</h3>
+          <p>ألوان زاهية مقاومة للغسيل — تبقى جميلة لفترة طويلة</p>
+        </div>
+        <div class="benefit-card fade-in">
+          <div class="benefit-icon">📞</div>
+          <h3>دعم 7/7</h3>
+          <p>فريقنا متاح 7 أيام في الأسبوع لمساعدتك</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="lpPricing">
+    <div class="container">
+      <div class="pricing-card fade-in">
+        <p class="pricing-old">399 درهم</p>
+        <p class="pricing-current">220 درهم</p>
+        <p class="pricing-savings">وفّر 179 درهم 🔥</p>
+        <p class="pricing-urgency">⚠️ تبقى 12 قطعة فقط!</p>
+        <div class="countdown" id="lpCountdown">24:00:00</div>
+        <p class="countdown-label">ينتهي العرض خلال</p>
+
+        <p class="selector-label">اختر الموديل:</p>
+        <div class="size-selector" id="lpModelSelector">
+          <button class="size-btn active" data-model="هالو كيتي - وردي">🐱 هالو كيتي</button>
+          <button class="size-btn" data-model="ميكي ماوس - أزرق">🐭 ميكي ماوس</button>
+          <button class="size-btn" data-model="ويني ذا بوه - أصفر">🐻 ويني ذا بوه</button>
+        </div>
+
+        <a href="#" class="pricing-cta" id="lpPricingCta">🛒 اطلب الآن — 220 درهم</a>
+        <a href="https://wa.me/212675469098?text=مرحبا،%20أريد%20طلب%20لحاف%20هالو%20كيتي%20-%20وردي" class="pricing-whatsapp" id="lpPricingWhatsapp" target="_blank" rel="noopener">💬 اطلب عبر واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="container fade-in">
+      <h2>لا تفوت هذا العرض!</h2>
+      <p class="sub-text">توصيل مجاني — الدفع عند الاستلام — 220 درهم فقط</p>
+      <a href="#lpPricing" class="btn-cta-white">اطلب الآن</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-logo">زرابي <span>الحمدي</span></div>
+      <div class="footer-links">
+        <a href="#">سياسة التوصيل</a>
+        <a href="#">الإرجاع</a>
+        <a href="#">اتصل بنا</a>
+      </div>
+      <p class="footer-whatsapp">💬 واتساب : +212 675-469098</p>
+      <div class="footer-payment">💵 الدفع عند الاستلام (COD)</div>
+      <p class="footer-copy">© 2025 زرابي الحمدي — جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <!-- STICKY BOTTOM ORDER BAR -->
+  <div class="sticky-order-bar" id="lpStickyBar">
+    <span class="sticky-price">220 درهم</span>
+    <a href="#lpPricing" class="sticky-btn">🛒 اطلب الآن</a>
+    <a href="https://wa.me/212675469098?text=مرحبا،%20أريد%20طلب%20لحاف%20أطفال" class="sticky-btn-wa" target="_blank" rel="noopener">💬 واتساب</a>
+  </div>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/212675469098?text=مرحبا،%20أريد%20طلب%20لحاف%20أطفال" class="floating-whatsapp" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var countdownEl = document.getElementById('lpCountdown');
+  var totalSeconds = 24 * 60 * 60;
+
+  function updateCountdown() {
+    if (totalSeconds <= 0) totalSeconds = 24 * 60 * 60;
+    totalSeconds--;
+    var h = Math.floor(totalSeconds / 3600);
+    var m = Math.floor((totalSeconds % 3600) / 60);
+    var s = totalSeconds % 60;
+    countdownEl.textContent = (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
+    if (totalSeconds < 3600) { countdownEl.classList.add('urgent'); } else { countdownEl.classList.remove('urgent'); }
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  var galleryImages = [
+    { src: 'PHOTO_COLLAGE_MODELES.jpg', alt: 'لحافات أطفال - جميع الموديلات' },
+    { src: 'PHOTO_SHOWROOM.jpg', alt: 'لحافات أطفال في المتجر' }
+  ];
+  var currentIndex = 0;
+  var lightbox = document.getElementById('lpLightbox');
+  var lightboxImg = document.getElementById('lpLightboxImg');
+
+  function openLightbox(index) {
+    currentIndex = index;
+    lightboxImg.src = galleryImages[currentIndex].src;
+    lightboxImg.alt = galleryImages[currentIndex].alt;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function navigateLightbox(direction) {
+    currentIndex += direction;
+    if (currentIndex < 0) currentIndex = galleryImages.length - 1;
+    if (currentIndex >= galleryImages.length) currentIndex = 0;
+    lightboxImg.src = galleryImages[currentIndex].src;
+    lightboxImg.alt = galleryImages[currentIndex].alt;
+  }
+
+  document.querySelectorAll('.lp .gallery-item').forEach(function (item) {
+    item.addEventListener('click', function () {
+      openLightbox(parseInt(this.getAttribute('data-index'), 10));
+    });
+  });
+  document.getElementById('lpLightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+  document.getElementById('lpLightboxPrev').addEventListener('click', function (e) { e.stopPropagation(); navigateLightbox(-1); });
+  document.getElementById('lpLightboxNext').addEventListener('click', function (e) { e.stopPropagation(); navigateLightbox(1); });
+  document.addEventListener('keydown', function (e) {
+    if (!lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') navigateLightbox(-1);
+    if (e.key === 'ArrowLeft') navigateLightbox(1);
+  });
+
+  var header = document.getElementById('lpHeader');
+  var stickyBar = document.getElementById('lpStickyBar');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 50) { header.classList.add('scrolled'); } else { header.classList.remove('scrolled'); }
+    if (window.scrollY > 400) { stickyBar.classList.add('visible'); } else { stickyBar.classList.remove('visible'); }
+  }, { passive: true });
+
+  var selectedModel = 'هالو كيتي - وردي';
+  var pricingWhatsapp = document.getElementById('lpPricingWhatsapp');
+  var baseUrl = 'https://wa.me/212675469098?text=';
+
+  document.querySelectorAll('#lpModelSelector .size-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#lpModelSelector .size-btn').forEach(function (b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      selectedModel = this.getAttribute('data-model');
+      pricingWhatsapp.href = baseUrl + encodeURIComponent('مرحبا، أريد طلب لحاف ' + selectedModel);
+    });
+  });
+
+  var fadeEls = document.querySelectorAll('.lp .fade-in');
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    fadeEls.forEach(function (el) { obs.observe(el); });
+  } else {
+    fadeEls.forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  var video = document.querySelector('.lp .video-wrapper video');
+  if (video) {
+    var wrapper = document.querySelector('.lp .video-wrapper');
+    wrapper.addEventListener('mouseenter', function () {
+      if (video.paused && !video.played.length) { video.muted = true; video.play().catch(function () {}); }
+    });
+    wrapper.addEventListener('mouseleave', function () {
+      if (video.muted) { video.pause(); video.currentTime = 0; }
+    });
+  }
+})();
+</script>

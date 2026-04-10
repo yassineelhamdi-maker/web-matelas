@@ -1,0 +1,133 @@
+{
+  "product": {
+    "name": "لحاف أطفال بشخصيات كرتونية — زرابي الحمدي",
+    "description": "<h2>لحاف أطفال بشخصيات كرتونية محبوبة</h2><p>قدّم لطفلك لحافاً ناعماً ومريحاً بشخصياته المفضلة! متوفر بعدة موديلات: <strong>هالو كيتي</strong>، <strong>ميكي وميني ماوس</strong>، و<strong>ويني ذا بوه</strong>.</p><h3>المميزات:</h3><ul><li>قماش ناعم ومريح</li><li>حشوة سميكة ودافئة</li><li>ألوان زاهية ومقاومة للغسيل</li><li>طقم كامل: لحاف + غطاء وسادة</li><li>مثالي لغرفة الأطفال</li></ul>",
+    "price": 220.00,
+    "compare_at_price": 399.00,
+    "currency": "MAD",
+    "sku": "COUETTE-ENFANT-001",
+    "track_inventory": true,
+    "inventory_quantity": 50,
+    "has_variants": true,
+    "variants": [
+      {
+        "name": "هالو كيتي - وردي / 160x210",
+        "price": 220.00,
+        "compare_at_price": 399.00,
+        "sku": "COUETTE-HK-ROSE-160",
+        "inventory_quantity": 15,
+        "options": {
+          "الموديل": "هالو كيتي - وردي",
+          "المقاس": "160x210"
+        }
+      },
+      {
+        "name": "هالو كيتي - وردي / 180x220",
+        "price": 220.00,
+        "compare_at_price": 399.00,
+        "sku": "COUETTE-HK-ROSE-180",
+        "inventory_quantity": 10,
+        "options": {
+          "الموديل": "هالو كيتي - وردي",
+          "المقاس": "180x220"
+        }
+      },
+      {
+        "name": "ميكي ماوس - أزرق / 160x210",
+        "price": 220.00,
+        "compare_at_price": 399.00,
+        "sku": "COUETTE-MICKEY-BLEU-160",
+        "inventory_quantity": 12,
+        "options": {
+          "الموديل": "ميكي ماوس - أزرق",
+          "المقاس": "160x210"
+        }
+      },
+      {
+        "name": "ميكي ماوس - أزرق / 180x220",
+        "price": 220.00,
+        "compare_at_price": 399.00,
+        "sku": "COUETTE-MICKEY-BLEU-180",
+        "inventory_quantity": 8,
+        "options": {
+          "الموديل": "ميكي ماوس - أزرق",
+          "المقاس": "180x220"
+        }
+      },
+      {
+        "name": "ويني ذا بوه - أصفر / 160x210",
+        "price": 220.00,
+        "compare_at_price": 399.00,
+        "sku": "COUETTE-WINNIE-JAUNE-160",
+        "inventory_quantity": 10,
+        "options": {
+          "الموديل": "ويني ذا بوه - أصفر",
+          "المقاس": "160x210"
+        }
+      },
+      {
+        "name": "ويني ذا بوه - أصفر / 180x220",
+        "price": 220.00,
+        "compare_at_price": 399.00,
+        "sku": "COUETTE-WINNIE-JAUNE-180",
+        "inventory_quantity": 5,
+        "options": {
+          "الموديل": "ويني ذا بوه - أصفر",
+          "المقاس": "180x220"
+        }
+      }
+    ],
+    "options": [
+      {
+        "name": "الموديل",
+        "values": [
+          "هالو كيتي - وردي",
+          "ميكي ماوس - أزرق",
+          "ويني ذا بوه - أصفر"
+        ]
+      },
+      {
+        "name": "المقاس",
+        "values": [
+          "160x210",
+          "180x220"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "position": 1,
+        "src": "PHOTO_COLLAGE_MODELES.jpg",
+        "alt": "لحافات أطفال - هالو كيتي، ميكي ماوس، ويني ذا بوه - جميع الموديلات"
+      },
+      {
+        "position": 2,
+        "src": "PHOTO_SHOWROOM.jpg",
+        "alt": "لحافات أطفال معروضة في المتجر - ميكي أزرق وهالو كيتي وردي"
+      }
+    ],
+    "category": "مفروشات أطفال",
+    "tags": [
+      "لحاف أطفال",
+      "مفروشات أطفال",
+      "هالو كيتي",
+      "ميكي ماوس",
+      "ويني ذا بوه",
+      "لحاف كرتوني",
+      "زرابي الحمدي"
+    ],
+    "seo": {
+      "title": "لحاف أطفال كرتوني | هالو كيتي، ميكي ماوس، ويني | توصيل مجاني المغرب — زرابي الحمدي",
+      "description": "اشترِ لحاف أطفال ناعم بشخصيات كرتونية: هالو كيتي، ميكي ماوس، ويني ذا بوه. توصيل مجاني لجميع مدن المغرب. الدفع عند الاستلام. 220 درهم فقط.",
+      "url_handle": "couette-enfant-personnages-cartoon"
+    },
+    "shipping": {
+      "requires_shipping": true,
+      "weight": 2.5,
+      "weight_unit": "kg",
+      "free_shipping": true
+    },
+    "status": "active",
+    "visibility": "published"
+  }
+}
